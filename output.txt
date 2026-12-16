@@ -1,0 +1,75 @@
+$ docker pull busybox:latest
+latest: Pulling from library/busybox
+0fbb91084aa0: Pulling fs layer
+4b6f5f3bbe4c: Download complete
+0fbb91084aa0: Download complete
+0fbb91084aa0: Pull complete
+Digest: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
+Status: Downloaded newer image for busybox:latest
+docker.io/library/busybox:latest
+$ docker run --name pinger busybox ping -c 7 netology.ru
+PING netology.ru (185.71.64.103): 56 data bytes
+64 bytes from 185.71.64.103: seq=0 ttl=63 time=3.535 ms
+64 bytes from 185.71.64.103: seq=1 ttl=63 time=3.745 ms
+64 bytes from 185.71.64.103: seq=2 ttl=63 time=3.994 ms
+64 bytes from 185.71.64.103: seq=3 ttl=63 time=3.361 ms
+64 bytes from 185.71.64.103: seq=4 ttl=63 time=9.314 ms
+64 bytes from 185.71.64.103: seq=5 ttl=63 time=5.096 ms
+64 bytes from 185.71.64.103: seq=6 ttl=63 time=4.738 ms
+
+--- netology.ru ping statistics ---
+7 packets transmitted, 7 packets received, 0% packet loss
+round-trip min/avg/max = 3.361/4.826/9.314 ms
+$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                     PORTS     NAMES
+9e731dc7d3a9   busybox       "ping -c 7 netology.…"   12 seconds ago   Exited (0) 4 seconds ago             pinger
+1dfb31de5683   hello-world   "/hello"                 23 hours ago     Exited (0) 23 hours ago              boring_leavitt
+$ docker logs pinger
+PING netology.ru (185.71.64.103): 56 data bytes
+64 bytes from 185.71.64.103: seq=0 ttl=63 time=3.535 ms
+64 bytes from 185.71.64.103: seq=1 ttl=63 time=3.745 ms
+64 bytes from 185.71.64.103: seq=2 ttl=63 time=3.994 ms
+64 bytes from 185.71.64.103: seq=3 ttl=63 time=3.361 ms
+64 bytes from 185.71.64.103: seq=4 ttl=63 time=9.314 ms
+64 bytes from 185.71.64.103: seq=5 ttl=63 time=5.096 ms
+64 bytes from 185.71.64.103: seq=6 ttl=63 time=4.738 ms
+
+--- netology.ru ping statistics ---
+7 packets transmitted, 7 packets received, 0% packet loss
+round-trip min/avg/max = 3.361/4.826/9.314 ms
+$ docker start pinger
+pinger
+$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                     PORTS     NAMES
+9e731dc7d3a9   busybox       "ping -c 7 netology.…"   43 seconds ago   Exited (0) 9 seconds ago             pinger
+1dfb31de5683   hello-world   "/hello"                 23 hours ago     Exited (0) 23 hours ago              boring_leavitt
+$ docker logs pinger
+PING netology.ru (185.71.64.103): 56 data bytes
+64 bytes from 185.71.64.103: seq=0 ttl=63 time=3.535 ms
+64 bytes from 185.71.64.103: seq=1 ttl=63 time=3.745 ms
+64 bytes from 185.71.64.103: seq=2 ttl=63 time=3.994 ms
+64 bytes from 185.71.64.103: seq=3 ttl=63 time=3.361 ms
+64 bytes from 185.71.64.103: seq=4 ttl=63 time=9.314 ms
+64 bytes from 185.71.64.103: seq=5 ttl=63 time=5.096 ms
+64 bytes from 185.71.64.103: seq=6 ttl=63 time=4.738 ms
+
+--- netology.ru ping statistics ---
+7 packets transmitted, 7 packets received, 0% packet loss
+round-trip min/avg/max = 3.361/4.826/9.314 ms
+PING netology.ru (185.71.64.103): 56 data bytes
+64 bytes from 185.71.64.103: seq=0 ttl=63 time=3.490 ms
+64 bytes from 185.71.64.103: seq=1 ttl=63 time=4.234 ms
+64 bytes from 185.71.64.103: seq=2 ttl=63 time=6.640 ms
+64 bytes from 185.71.64.103: seq=3 ttl=63 time=4.203 ms
+64 bytes from 185.71.64.103: seq=4 ttl=63 time=4.425 ms
+64 bytes from 185.71.64.103: seq=5 ttl=63 time=3.818 ms
+64 bytes from 185.71.64.103: seq=6 ttl=63 time=3.440 ms
+
+--- netology.ru ping statistics ---
+7 packets transmitted, 7 packets received, 0% packet loss
+round-trip min/avg/max = 3.440/4.321/6.640 ms
+$ docker rm pinger
+pinger
+$ docker rmi busybox
+Untagged: busybox:latest
+Deleted: sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
