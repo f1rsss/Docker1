@@ -1,0 +1,8 @@
+docker pull node:15.14
+docker run -it --name mynode -e NAME=Даниил -e SURNAME=Байдик node:15.14 bash
+echo $NAME $SURNAME
+node -e "console.log('Привет, ' + process.env.NAME + ' ' + process.env.SURNAME + '!')"
+exit
+docker stop mynode
+docker rm mynode
+docker rmi node:15.14
