@@ -1,0 +1,58 @@
+$ docker pull node:15.14
+15.14: Pulling from library/node
+...
+Status: Downloaded newer image for node:15.14
+
+$ docker run -d --name first_node -v "$(pwd)/data:/var/first/data" node:15.14 tail -f /dev/null
+78c27148f08c2dc9f63d09db0845fcaf89b1319d19d0e2be834703c53e1b0015
+
+$ docker run -d --name second_node -v "$(pwd)/data:/var/second/data" node:15.14 tail -f /dev/null
+3267e817b1a9... (id)
+
+$ docker exec -it first_node bash
+root@78c27148f08c:/# echo "Файл создан из first_node" > /var/first/data/file1.txt
+root@78c27148f08c:/# ls -la /var/first/data
+total 12
+...
+-rw-r--r-- 1 root root 38 Dec 16 19:41 file1.txt
+root@78c27148f08c:/# exit
+
+$ ls -la data
+...
+-rw-r--r-- 1 root root 38 Dec 16 22:41 file1.txt
+
+$ cat data/file1.txt
+Файл создан из first_node
+
+$ echo "Файл создан на хосте" > data/file2.txt
+$ ls -la data
+...
+-rw-r--r-- 1 root root 38 Dec 16 22:41 file1.txt
+-rw-r--r-- 1 dani dani 38 Dec 16 22:42 file2.txt
+
+$ docker exec -it second_node bash
+root@3267e817b1a9:/# ls -la /var/second/data
+...
+-rw-r--r-- 1 root root 38 Dec 16 19:41 file1.txt
+-rw-r--r-- 1 node node 38 Dec 16 19:42 file2.txt
+root@3267e817b1a9:/# cat /var/second/data/file1.txt
+Файл создан из first_node
+root@3267e817b1a9:/# cat /var/second/data/file2.txt
+Файл создан на хосте
+root@3267e817b1a9:/# exit
+
+$ docker stop first_node second_node
+first_node
+second_node
+
+$ docker rm first_node second_node
+first_node
+second_node
+
+$ docker rmi node:15.14
+Untagged: node:15.14
+Deleted: sha256:608bba799613b1ebf754034ae008849ba51e88b23271412427b76d60ae0d0627
+
+$ docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED        STATUS                    PORTS     NAMES
+1dfb31de5683   hello-world   "/hello"   24 hours ago   Exited (0) 24 hours ago             boring_leavitt

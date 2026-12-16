@@ -1,0 +1,18 @@
+mkdir -p data
+docker pull node:15.14
+docker run -d --name first_node -v "$(pwd)/data:/var/first/data" node:15.14 tail -f /dev/null
+docker run -d --name second_node -v "$(pwd)/data:/var/second/data" node:15.14 tail -f /dev/null
+docker exec -it first_node bash
+echo "Файл создан из first_node" > /var/first/data/file1.txt
+ls -la /var/first/data
+exit
+echo "Файл создан на хосте" > data/file2.txt
+ls -la data
+docker exec -it second_node bash
+ls -la /var/second/data
+cat /var/second/data/file1.txt
+cat /var/second/data/file2.txt
+exit
+docker stop first_node second_node
+docker rm first_node second_node
+docker rmi node:15.14
